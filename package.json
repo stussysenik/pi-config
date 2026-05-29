@@ -1,0 +1,6 @@
+{
+  "name": "pi-config-central",
+  "dependencies": {
+    "@opencode-ai/plugin": "1.4.10"
+  }
+}

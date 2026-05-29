@@ -1,0 +1,52 @@
+{
+  "providers": {
+    "nvidia-nim": {
+      "baseUrl": "https://integrate.api.nvidia.com/v1",
+      "api": "openai-completions",
+      "headers": {
+        "Authorization": "Bearer ${NIM_API_KEY}"
+      },
+      "models": [
+        {
+          "id": "google/gemma-4-31b-it",
+          "name": "Gemma 4 31B (NVIDIA NIM)",
+          "reasoning": true
+        },
+        {
+          "id": "moonshotai/kimi-k2.5",
+          "name": "Kimi K2.5 (NVIDIA NIM)",
+          "reasoning": true,
+          "input": ["text", "image"],
+          "contextWindow": 131072,
+          "vision": true
+        }
+      ]
+    },
+    "ollama": {
+      "baseUrl": "http://127.0.0.1:11434/v1",
+      "api": "openai-completions",
+      "apiKey": "ollama",
+      "models": [
+        {
+          "id": "qwen3.6:35b",
+          "name": "Qwen 3.6 35B (Local)"
+        }
+      ]
+    },
+    "lm-studio": {
+      "baseUrl": "http://127.0.0.1:1234/v1",
+      "api": "openai-completions",
+      "headers": {
+        "Authorization": "Bearer ${LM_STUDIO_API_KEY}"
+      },
+      "models": [
+        {
+          "id": "gemma-4-31b-lmstudio",
+          "name": "Gemma 4 31B (LM Studio)",
+          "reasoning": true,
+          "contextWindow": 16384
+        }
+      ]
+    }
+  }
+}

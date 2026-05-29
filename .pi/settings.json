@@ -1,0 +1,35 @@
+{
+  "defaultProvider": "ollama",
+  "defaultModel": "qwen3.6:35b",
+  "defaultThinkingLevel": "medium",
+  "theme": "dark",
+  "compaction": {
+    "enabled": true,
+    "strategy": "summarize",
+    "reserveTokens": 32768,
+    "keepRecentTokens": 40000,
+    "autoTrigger": true
+  },
+  "vision": {
+    "enabled": true,
+    "defaultProvider": "nvidia-nim",
+    "defaultModel": "moonshotai/kimi-k2.5"
+  },
+  "retry": {
+    "enabled": true,
+    "maxRetries": 3
+  },
+  "enabledModels": [
+    "qwen3.6:35b",
+    "gemma-4-31b-lmstudio",
+    "google/gemma-4-31b-it",
+    "moonshotai/kimi-k2.5"
+  ],
+  "packages": [
+    "./swift-agent-skills",
+    "./agent-skills"
+  ],
+  "enableSkillCommands": true,
+  "steeringMode": "one-at-a-time",
+  "followUpMode": "one-at-a-time"
+}

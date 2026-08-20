@@ -1,10 +1,55 @@
 {
   "mcpServers": {
-    "puppeteer": {
+    "chrome-devtools": {
       "command": "npx",
       "args": [
         "-y",
-        "@modelcontextprotocol/server-puppeteer"
+        "chrome-devtools-mcp@latest"
+      ]
+    },
+    "tavily": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "tavily-mcp"
+      ],
+      "env": {
+        "TAVILY_API_KEY": "$env:TAVILY_API_KEY"
+      }
+    },
+    "tldraw-live": {
+      "command": "bun",
+      "args": [
+        "run",
+        "/Users/s3nik/.claude/mcp-servers/tldraw-live/src/index.ts"
+      ]
+    },
+    "tldraw-files": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@talhaorak/tldraw-mcp"
+      ],
+      "env": {
+        "TLDRAW_DIR": "/Users/s3nik/tldraw-files"
+      }
+    },
+    "fff": {
+      "command": "/Users/s3nik/.local/bin/fff-mcp",
+      "args": []
+    },
+    "brave-search": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-brave-search"
+      ]
+    },
+    "exa-search": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "exa-mcp"
       ]
     },
     "sequential-thinking": {
@@ -12,6 +57,26 @@
       "args": [
         "-y",
         "@modelcontextprotocol/server-sequential-thinking"
+      ]
+    },
+    "fetch": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-fetch"
+      ]
+    },
+    "dart": {
+      "command": "dart",
+      "args": [
+        "mcp-server"
+      ]
+    },
+    "ast-grep": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@notprolands/ast-grep-mcp"
       ]
     }
   }

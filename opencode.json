@@ -1,6 +1,6 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  "model": "ollama/qwen3.6:35b",
+  "model": "longcat/LongCat-2.0",
   "permission": {
     "edit": "allow",
     "bash": "allow",
@@ -63,8 +63,148 @@
           "limit": {
             "context": 131072,
             "output": 8192
+          }
+        }
+      }
+    },
+    "deepseek": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "DeepSeek",
+      "options": {
+        "baseURL": "https://api.deepseek.com/v1",
+        "apiKey": "{env:DEEPSEEK_API_KEY}"
+      },
+      "models": {
+        "deepseek-chat": {
+          "name": "DeepSeek V3/V4",
+          "limit": {
+            "context": 131072,
+            "output": 8192
+          }
+        },
+        "deepseek-reasoner": {
+          "name": "DeepSeek R1",
+          "limit": {
+            "context": 131072,
+            "output": 8192
+          }
+        }
+      }
+    },
+    "google": {
+      "npm": "@ai-sdk/google",
+      "name": "Google AI Studio (Gemini)",
+      "options": {
+        "apiKey": "{env:GEMINI_API_KEY}"
+      },
+      "models": {
+        "gemini-3.7-flash": {
+          "name": "Gemini 3.7 Flash",
+          "limit": {
+            "context": 1048576,
+            "output": 65536
+          }
+        },
+        "gemini-3.6-flash": {
+          "name": "Gemini 3.6 Flash",
+          "limit": {
+            "context": 1048576,
+            "output": 65536
+          }
+        },
+        "gemini-3.5-flash": {
+          "name": "Gemini 3.5 Flash",
+          "limit": {
+            "context": 1048576,
+            "output": 65536
+          }
+        },
+        "gemini-3.1-pro-preview": {
+          "name": "Gemini 3.1 Pro",
+          "limit": {
+            "context": 2097152,
+            "output": 65536
+          }
+        },
+        "gemini-3.1-flash-lite": {
+          "name": "Gemini 3.1 Flash Lite",
+          "limit": {
+            "context": 1048576,
+            "output": 65536
+          }
+        },
+        "gemini-3-pro-image": {
+          "name": "Gemini 3 Pro Image (Multimodal)",
+          "limit": {
+            "context": 1048576,
+            "output": 8192
+          }
+        },
+        "gemini-3.1-flash-image": {
+          "name": "Gemini 3.1 Flash Image (Multimodal)",
+          "limit": {
+            "context": 1048576,
+            "output": 8192
+          }
+        },
+        "gemini-2.5-flash-image": {
+          "name": "Gemini 2.5 Flash Image (Multimodal)",
+          "limit": {
+            "context": 1048576,
+            "output": 8192
+          }
+        }
+      }
+    },
+    "longcat": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "LongCat AI",
+      "options": {
+        "baseURL": "https://api.longcat.chat/openai/v1",
+        "apiKey": "{env:LONGCAT_API_KEY}"
+      },
+      "models": {
+        "LongCat-2.0": {
+          "name": "Longcat 2.0 (text + image)",
+          "capabilities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
           },
-          "vision": true
+          "limit": {
+            "context": 131072,
+            "output": 32768
+          }
+        }
+      }
+    },
+    "hf-qwen38": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Qwen 3.8 27B (HF Community)",
+      "options": {
+        "baseURL": "https://g9hnto0u7lvbu837.us-east-2.aws.endpoints.huggingface.cloud/v1",
+        "apiKey": "not-needed"
+      },
+      "models": {
+        "Qwen/Qwen3.8-27B": {
+          "name": "Qwen 3.8 27B (text + image)",
+          "capabilities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 262144,
+            "output": 32768
+          }
         }
       }
     }
@@ -72,7 +212,11 @@
   "mcp": {
     "brave-search": {
       "type": "local",
-      "command": ["npx", "-y", "@modelcontextprotocol/server-brave-search"],
+      "command": [
+        "npx",
+        "-y",
+        "@modelcontextprotocol/server-brave-search"
+      ],
       "enabled": true,
       "env": {
         "BRAVE_API_KEY": "{env:BRAVE_API_KEY}"
@@ -80,14 +224,26 @@
     },
     "sequential-thinking": {
       "type": "local",
-      "command": ["npx", "-y", "@modelcontextprotocol/server-sequential-thinking"],
+      "command": [
+        "npx",
+        "-y",
+        "@modelcontextprotocol/server-sequential-thinking"
+      ],
       "enabled": true
     },
     "filesystem": {
       "type": "local",
-      "command": ["npx", "-y", "@modelcontextprotocol/server-filesystem", "/Users/s3nik/Desktop"],
+      "command": [
+        "npx",
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
+        "/Users/s3nik/Desktop"
+      ],
       "enabled": true
     }
   },
-  "autoCompact": true
+  "context": {
+    "maxTokens": 131072,
+    "compactAt": 120000
+  }
 }

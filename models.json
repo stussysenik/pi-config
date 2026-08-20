@@ -1,8 +1,135 @@
 {
   "providers": {
+    "deepseek": {
+      "baseUrl": "https://api.deepseek.com/v1",
+      "api": "openai-completions",
+      "apiKey": "!printenv DEEPSEEK_API_KEY",
+      "authHeader": true,
+      "models": [
+        {
+          "id": "deepseek-chat",
+          "name": "DeepSeek V3/V4",
+          "reasoning": true,
+          "input": [
+            "text"
+          ],
+          "contextWindow": 131072,
+          "maxTokens": 8192
+        },
+        {
+          "id": "deepseek-reasoner",
+          "name": "DeepSeek R1",
+          "reasoning": true,
+          "input": [
+            "text"
+          ],
+          "contextWindow": 131072,
+          "maxTokens": 8192
+        }
+      ]
+    },
+    "google": {
+      "baseUrl": "https://generativelanguage.googleapis.com/v1beta/openai/",
+      "api": "openai-completions",
+      "apiKey": "!printenv GEMINI_API_KEY",
+      "authHeader": true,
+      "models": [
+        {
+          "id": "gemini-3.7-flash",
+          "name": "Gemini 3.7 Flash",
+          "reasoning": true,
+          "input": [
+            "text",
+            "image"
+          ],
+          "vision": true,
+          "contextWindow": 1048576,
+          "maxTokens": 65536
+        },
+        {
+          "id": "gemini-3.6-flash",
+          "name": "Gemini 3.6 Flash",
+          "reasoning": true,
+          "input": [
+            "text",
+            "image"
+          ],
+          "vision": true,
+          "contextWindow": 1048576,
+          "maxTokens": 65536
+        }
+      ]
+    },
+    "anthropic": {
+      "baseUrl": "https://api.longcat.chat/anthropic",
+      "apiKey": "!printenv LONGCAT_API_KEY"
+    },
+    "longcat": {
+      "baseUrl": "https://api.longcat.chat/anthropic",
+      "api": "anthropic-messages",
+      "apiKey": "!printenv LONGCAT_API_KEY",
+      "authHeader": true,
+      "models": [
+        {
+          "id": "LongCat-2.0",
+          "name": "LongCat 2.0",
+          "reasoning": true,
+          "input": [
+            "text",
+            "image"
+          ],
+          "vision": true,
+          "contextWindow": 1000000,
+          "maxTokens": 32768
+        }
+      ]
+    },
+    "longcat-openai": {
+      "baseUrl": "https://api.longcat.chat/openai/v1",
+      "api": "openai-completions",
+      "apiKey": "!printenv LONGCAT_API_KEY",
+      "authHeader": true,
+      "models": [
+        {
+          "id": "LongCat-2.0",
+          "name": "LongCat 2.0 (OpenAI)",
+          "reasoning": true,
+          "input": [
+            "text",
+            "image"
+          ],
+          "vision": true,
+          "contextWindow": 1000000,
+          "maxTokens": 32768
+        }
+      ]
+    },
+    "mts": {
+      "baseUrl": "https://mts-orchestrator-thunder.tail746f06.ts.net/v1",
+      "api": "openai-completions",
+      "apiKey": "sk-local",
+      "authHeader": true,
+      "compat": {
+        "supportsDeveloperRole": false,
+        "supportsReasoningEffort": false
+      },
+      "models": [
+        {
+          "id": "gemma-4-31B-it-UD-Q4_K_XL",
+          "name": "Gemma 4 31B (MTS local)",
+          "reasoning": true,
+          "input": [
+            "text"
+          ],
+          "contextWindow": 262144,
+          "maxTokens": 16384
+        }
+      ]
+    },
     "nvidia-nim": {
       "baseUrl": "https://integrate.api.nvidia.com/v1",
       "api": "openai-completions",
+      "apiKey": "NIM_API_KEY",
       "headers": {
         "Authorization": "Bearer ${NIM_API_KEY}"
       },
@@ -13,10 +140,18 @@
           "reasoning": true
         },
         {
+          "id": "google/gemma-2-9b-it",
+          "name": "Gemma 2 9B (NVIDIA NIM)",
+          "reasoning": true
+        },
+        {
           "id": "moonshotai/kimi-k2.5",
           "name": "Kimi K2.5 (NVIDIA NIM)",
           "reasoning": true,
-          "input": ["text", "image"],
+          "input": [
+            "text",
+            "image"
+          ],
           "contextWindow": 131072,
           "vision": true
         }
@@ -29,13 +164,22 @@
       "models": [
         {
           "id": "qwen3.6:35b",
-          "name": "Qwen 3.6 35B (Local)"
+          "name": "Qwen 3.6 35B (Ollama)"
+        },
+        {
+          "id": "gemma2:9b",
+          "name": "Gemma 2 9B (Ollama)"
+        },
+        {
+          "id": "llama3.1:8b",
+          "name": "Llama 3.1 8B (Ollama)"
         }
       ]
     },
     "lm-studio": {
       "baseUrl": "http://127.0.0.1:1234/v1",
       "api": "openai-completions",
+      "apiKey": "LM_STUDIO_API_KEY",
       "headers": {
         "Authorization": "Bearer ${LM_STUDIO_API_KEY}"
       },
@@ -44,7 +188,49 @@
           "id": "gemma-4-31b-lmstudio",
           "name": "Gemma 4 31B (LM Studio)",
           "reasoning": true,
-          "contextWindow": 16384
+          "input": [
+            "text"
+          ],
+          "contextWindow": 16384,
+          "maxTokens": 8192
+        }
+      ]
+    },
+    "hf-qwen38": {
+      "name": "Qwen 3.8 27B (HF Community)",
+      "baseUrl": "https://g9hnto0u7lvbu837.us-east-2.aws.endpoints.huggingface.cloud/v1",
+      "api": "openai-completions",
+      "apiKey": "not-needed",
+      "compat": {
+        "supportsReasoningEffort": true,
+        "maxTokensField": "max_tokens"
+      },
+      "models": [
+        {
+          "id": "Qwen/Qwen3.8-27B",
+          "name": "Qwen 3.8 27B",
+          "reasoning": true,
+          "thinkingLevelMap": {
+            "off": "none",
+            "minimal": "low",
+            "low": "low",
+            "medium": "medium",
+            "high": "xhigh",
+            "xhigh": "xhigh"
+          },
+          "input": [
+            "text",
+            "image"
+          ],
+          "vision": true,
+          "contextWindow": 262144,
+          "maxTokens": 32768,
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          }
         }
       ]
     }

@@ -24,7 +24,10 @@
   "enableSkillCommands": true,
   "steeringMode": "one-at-a-time",
   "followUpMode": "one-at-a-time",
-  "lastChangelogVersion": "0.84.2",
+  "lastChangelogVersion": "0.84.3",
+  "npmCommand": [
+    "/Users/s3nik/.nvm/versions/node/v24.19.0/bin/npm"
+  ],
   "packages": [
     "npm:pi-mcp-adapter"
   ],

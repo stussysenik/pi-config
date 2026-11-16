@@ -38,20 +38,20 @@ opencode() {
     yolo=true
   fi
 
-  if (( $# > 0 )) && [[ -d "$1" ]]; then
-    OPENCODE_YOLO="$yolo" command opencode "$@"
+  if (( $# == 0 )); then
+    OPENCODE_YOLO="$yolo" command opencode "$PWD"
   else
-    OPENCODE_YOLO="$yolo" command opencode "$PWD" "$@"
+    OPENCODE_YOLO="$yolo" command opencode "$@"
   fi
 }
 
 pi() {
   _pi_load_env
 
-  if (( $# > 0 )) && [[ -d "$1" ]]; then
-    command pi "$@"
+  if (( $# == 0 )); then
+    command pi "$PWD"
   else
-    command pi "$PWD" "$@"
+    command pi "$@"
   fi
 }
 

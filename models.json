@@ -193,6 +193,18 @@
           ],
           "contextWindow": 16384,
           "maxTokens": 8192
+        },
+        {
+          "id": "qwen/qwen3.5-9b",
+          "name": "Qwen 3.5 9B (LM Studio)",
+          "reasoning": true,
+          "input": [
+            "text",
+            "image"
+          ],
+          "vision": true,
+          "contextWindow": 262144,
+          "maxTokens": 32768
         }
       ]
     },
